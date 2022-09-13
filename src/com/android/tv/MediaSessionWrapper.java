@@ -217,7 +217,7 @@ class MediaSessionWrapper {
                 MediaMetadata.Builder builder = new MediaMetadata.Builder();
                 builder.putString(MediaMetadata.METADATA_KEY_TITLE, title);
                 if (posterArt != null) {
-                    builder.putBitmap(MediaMetadata.METADATA_KEY_ART, posterArt);
+                //    builder.putBitmap(MediaMetadata.METADATA_KEY_ART, posterArt);
                 }
                 mMediaSession.setMetadata(builder.build());
                 return null;
@@ -234,7 +234,7 @@ class MediaSessionWrapper {
                 Bitmap posterArt =
                         BitmapFactory.decodeResource(mContext.getResources(), imageResId);
                 if (posterArt != null) {
-                    builder.putBitmap(MediaMetadata.METADATA_KEY_ART, posterArt);
+                //    builder.putBitmap(MediaMetadata.METADATA_KEY_ART, posterArt);
                 }
                 mMediaSession.setMetadata(builder.build());
                 return null;
