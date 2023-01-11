@@ -91,7 +91,7 @@ import javax.inject.Singleton;
 @Singleton
 public class DvrDataManagerImpl extends BaseDvrDataManager {
     private static final String TAG = "DvrDataManagerImpl";
-    private static final boolean DEBUG = false;
+    private static final boolean DEBUG = true;
 
     private final TvInputManagerHelper mInputManager;
 
@@ -309,7 +309,7 @@ public class DvrDataManagerImpl extends BaseDvrDataManager {
                                                             ScheduledRecording.buildFrom(r)
                                                                     .setState(
                                                                             ScheduledRecording
-                                                                                    .STATE_RECORDING_NOT_STARTED)
+                                                                                    .STATE_RECORDING_CLIPPED)
                                                                     .build());
                                                 }
                                                 break;
