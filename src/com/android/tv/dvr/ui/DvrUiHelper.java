@@ -632,14 +632,16 @@ public class DvrUiHelper {
         intent.putExtra(DetailsActivity.RECORDING_ID, recordingId);
         intent.putExtra(DetailsActivity.DETAILS_VIEW_TYPE, viewType);
         intent.putExtra(DetailsActivity.HIDE_VIEW_SCHEDULE, hideViewSchedule);
-        Bundle bundle = null;
-        if (imageView != null) {
-            bundle =
-                    ActivityOptionsCompat.makeSceneTransitionAnimation(
-                                    activity, imageView, DetailsActivity.SHARED_ELEMENT_NAME)
-                            .toBundle();
-        }
-        activity.startActivity(intent, bundle);
+        // Comment out this part of the reason: it will cause a ClassCastException
+        // whose version number is 1.9.0-alpha03 androidx.core.core
+//        Bundle bundle = null;
+//        if (imageView != null) {
+//            bundle =
+//                    ActivityOptionsCompat.makeSceneTransitionAnimation(
+//                                    activity, imageView, DetailsActivity.SHARED_ELEMENT_NAME)
+//                            .toBundle();
+//        }
+        activity.startActivity(intent, null);
     }
 
     /** Shows the cancel all dialog for series schedules list. */
