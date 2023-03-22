@@ -2222,6 +2222,7 @@ public class MainActivity extends Activity
         if (keyCode == KeyEvent.KEYCODE_BACK) {
             // When the event is from onUnhandledInputEvent, onBackPressed is not automatically
             // called. Therefore, we need to explicitly call onBackPressed().
+            stopAll(false);
             onBackPressed();
             return true;
         }

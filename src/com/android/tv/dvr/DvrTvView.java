@@ -52,7 +52,7 @@ public class DvrTvView implements TunableTvViewPlayingApi {
 
     @Override
     public boolean isPlaying() {
-        return mDvrPlayer.getPlaybackState() == PlaybackState.STATE_PLAYING;
+        return mDvrPlayer != null && mDvrPlayer.getPlaybackState() == PlaybackState.STATE_PLAYING;
     }
 
     @Override
@@ -151,7 +151,9 @@ public class DvrTvView implements TunableTvViewPlayingApi {
     }
 
     public void release() {
-        mInputSessionManager.releaseTvViewSession(mSession);
+        if (mInputSessionManager != null) {
+            mInputSessionManager.releaseTvViewSession(mSession);
+        }
         mInputSessionManager = null;
         mDvrPlayer = null;
     }

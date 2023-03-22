@@ -68,6 +68,7 @@ public class DvrPlayer {
     private final DvrPlayerCallback mEmptyCallback = new DvrPlayerCallback();
     private long mStartPositionMs = TvInputManager.TIME_SHIFT_INVALID_TIME;
     private boolean mTimeShiftPlayAvailable;
+    private boolean mTvViewReleased;
 
     /** Callback of DVR player. */
     public static class DvrPlayerCallback {
@@ -375,6 +376,11 @@ public class DvrPlayer {
 
     public void release() {
         mTvView.release();
+        mTvViewReleased = true;
+    }
+
+    public boolean isTvViewReleased() {
+        return mTvViewReleased;
     }
 
     /**

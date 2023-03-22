@@ -190,6 +190,13 @@ class DvrPlaybackControlHelper extends PlaybackControlGlue {
                 && state != PlaybackState.STATE_PAUSED;
     }
 
+    public boolean isControlsOverlayVisible() {
+        if (getHost() != null) {
+            return getHost().isControlsOverlayVisible();
+        }
+        return true;
+    }
+
     /** Returns the ID of the media under playback. */
     public String getMediaId() {
         MediaMetadata mediaMetadata = mMediaController.getMetadata();

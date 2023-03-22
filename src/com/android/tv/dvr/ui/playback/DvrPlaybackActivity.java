@@ -22,6 +22,7 @@ import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.KeyEvent;
 import com.android.tv.R;
 import com.android.tv.Starter;
 import com.android.tv.dialog.PinDialogFragment.OnPinCheckedListener;
@@ -83,6 +84,16 @@ public class DvrPlaybackActivity extends DaggerActivity implements OnPinCheckedL
             }
         }
         return intent;
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_DOWN) {
+            if (mOverlayFragment != null) {
+                mOverlayFragment.onBackPressed();
+            }
+        }
+        return super.dispatchKeyEvent(event);
     }
 
     @Override

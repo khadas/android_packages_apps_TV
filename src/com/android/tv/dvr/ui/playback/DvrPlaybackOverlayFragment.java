@@ -293,6 +293,7 @@ public class DvrPlaybackOverlayFragment extends PlaybackFragment {
         }
     }
 
+
     @Override
     public void onStop() {
         if (DEBUG) Log.d(TAG, "onStop");
@@ -329,6 +330,13 @@ public class DvrPlaybackOverlayFragment extends PlaybackFragment {
         mWindowHeight = windowHeight;
         mWindowAspectRatio = (float) mWindowWidth / mWindowHeight;
         updateAspectRatio(mAppliedAspectRatio);
+    }
+
+    public void onBackPressed() {
+        if (!mDvrPlayer.isTvViewReleased() && !mPlaybackControlHelper.isControlsOverlayVisible()) {
+            if (DEBUG) Log.d(TAG, "onBackPressed");
+            mDvrPlayer.release();
+        }
     }
 
     /** Returns next recorded episode in the same series as now playing program. */
